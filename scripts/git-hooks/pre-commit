@@ -85,4 +85,8 @@ if [ "$failed" -ne 0 ]; then
   say "commit blocked. Fix what is listed above and stage again. A real false positive belongs in .gitleaks.toml (secrets) or sensitive-terms.txt (terms)."
   exit 1
 fi
+
+# hammer: secret check (this repository's local hooks path skips the global hook)
+hammer_check="$HOME/.hammer/git-hooks/check-secrets"
+[ -x "$hammer_check" ] && { "$hammer_check" || exit 1; }
 exit 0
